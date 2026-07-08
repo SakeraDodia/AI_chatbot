@@ -1,0 +1,61 @@
+.chat-input{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:20px;
+
+    background:#111827;
+
+}
+
+.chat-input input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:#1f2937;
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+.chat-input button{
+
+    width:120px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+.chat-input button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.chat-input button:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}

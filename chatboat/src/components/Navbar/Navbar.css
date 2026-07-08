@@ -1,0 +1,35 @@
+.navbar{
+
+    height:70px;
+
+    background:#1e293b;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 25px;
+
+}
+
+.profile{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#334155;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}

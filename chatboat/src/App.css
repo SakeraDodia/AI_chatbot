@@ -1,0 +1,222 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.app{
+    display:flex;
+    height:100vh;
+    background:#0f172a;
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    width:260px;
+    background:#111827;
+    color:white;
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.logo{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+.new-chat{
+
+    padding:12px;
+    border:none;
+    border-radius:10px;
+
+    background:#2563eb;
+    color:white;
+
+    cursor:pointer;
+    margin-bottom:25px;
+}
+
+.new-chat:hover{
+
+    background:#1d4ed8;
+
+}
+
+.history{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+}
+
+.chat-item{
+
+    background:#1f2937;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.chat-item:hover{
+
+    background:#374151;
+
+}
+
+/* Main */
+
+.chat-container{
+
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    height:70px;
+
+    background:#1e293b;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+}
+
+.profile{
+
+    width:42px;
+    height:42px;
+
+    background:#334155;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+/* Messages */
+
+.messages{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:25px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.bot-message{
+
+    max-width:70%;
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    align-self:flex-start;
+
+}
+
+.user-message{
+
+    max-width:70%;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    align-self:flex-end;
+
+}
+
+/* Input */
+
+.chat-input{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:20px;
+
+    background:#111827;
+
+}
+
+.chat-input input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#1f2937;
+
+    color:white;
+
+    outline:none;
+
+}
+
+.chat-input button{
+
+    width:120px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+.chat-input button:hover{
+
+    background:#1d4ed8;
+
+}

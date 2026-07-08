@@ -1,0 +1,101 @@
+.message-row{
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:flex-start;
+
+}
+
+.message-row.user{
+
+    flex-direction:row-reverse;
+
+}
+
+.avatar{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:#1f2937;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+}
+
+.message-box{
+
+    position:relative;
+
+    max-width:75%;
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:10px 15px;
+
+    border-radius:12px;
+
+    line-height:1.7;
+
+}
+
+.message-row.user .message-box{
+
+    background:#2563eb;
+
+}
+
+.copy-btn{
+
+    margin-top:10px;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+.copy-btn:hover{
+
+    color:#38bdf8;
+
+}
+
+.message-box pre{
+
+    border-radius:10px;
+
+    overflow:auto;
+
+}
+
+.message-box code{
+
+    background:#111827;
+
+    padding:2px 6px;
+
+    border-radius:4px;
+
+}
