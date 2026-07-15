@@ -8,7 +8,7 @@ import TypingIndicator from "../TypingIndicator/TypingIndicator";
 function ChatWindow({ messages, loading }) {
 
     const bottomRef = useRef(null);
-
+    
     useEffect(() => {
 
         bottomRef.current?.scrollIntoView({
@@ -27,7 +27,7 @@ function ChatWindow({ messages, loading }) {
 
                 <ChatMessage
 
-                    key={index}
+                    key={msg}
 
                     sender={msg.sender}
 

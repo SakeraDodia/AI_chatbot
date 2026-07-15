@@ -1,0 +1,13 @@
+transformers==4.53.3 
+trl==0.19.1 
+peft==0.16.0
+accelerate 
+datasets 
+bitsandbytes 
+sentencepiece 
+protobuf 
+safetensors 
+tensorboard 
+scipy 
+numpy 
+einops

@@ -1,5 +1,8 @@
 fastapi
 uvicorn
-groq
-python-dotenv
-pydantic
+torch
+transformers==4.53.3
+peft==0.16.0
+accelerate==1.4.0
+bitsandbytes
+sentencepiece

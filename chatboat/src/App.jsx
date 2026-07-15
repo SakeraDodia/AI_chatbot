@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 
 import "./App.css";
 
@@ -7,6 +6,8 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import Navbar from "./components/Navbar/Navbar";
 import ChatWindow from "./components/ChatWindow/ChatWindow";
 import ChatInput from "./components/ChatInput/ChatInput";
+
+import { sendMessage } from "./services/chatService";
 
 function App() {
 
@@ -19,58 +20,49 @@ function App() {
 
     const [loading, setLoading] = useState(false);
 
-    const sendMessage = async (text) => {
+    const handleSend = async (text) => {
 
-        const userMessage = {
+        if (!text.trim()) return;
 
-            sender: "user",
-
-            message: text
-
-        };
-
-        setMessages((prev) => [...prev, userMessage]);
+        setMessages(prev => [
+            ...prev,
+            {
+                sender: "user",
+                message: text,
+            }
+        ]);
 
         setLoading(true);
 
         try {
 
-            const res = await axios.post(
-                "http://127.0.0.1:8000/chat",
-                {
-                    message: text
-                }
-            );
+            const response = await sendMessage(text);
 
-            const botMessage = {
-
-                sender: "bot",
-
-                message: res.data.response
-
-            };
-
-            setMessages((prev) => [...prev, botMessage]);
-
-        } catch (err) {
-
-            setMessages((prev) => [
-
+            setMessages(prev => [
                 ...prev,
-
                 {
-
                     sender: "bot",
-
-                    message: "Something went wrong."
-
+                    message: response,
                 }
-
             ]);
 
-        }
+        } catch (error) {
 
-        setLoading(false);
+            console.error(error);
+
+            setMessages(prev => [
+                ...prev,
+                {
+                    sender: "bot",
+                    message: "❌ Unable to contact the AI server.",
+                }
+            ]);
+
+        } finally {
+
+            setLoading(false);
+
+        }
 
     };
 
@@ -90,7 +82,7 @@ function App() {
                 />
 
                 <ChatInput
-                    onSend={sendMessage}
+                    onSend={handleSend}
                     loading={loading}
                 />
 
