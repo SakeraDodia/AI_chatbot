@@ -58,7 +58,7 @@ model = PeftModel.from_pretrained(
 
 model.eval()
 
-print("\n✅ Model Loaded Successfully!")
+print("\nModel Loaded Successfully!")
 print("Type 'exit' or 'quit' to stop.\n")
 
 # =====================================================

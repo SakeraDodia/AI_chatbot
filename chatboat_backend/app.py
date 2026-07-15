@@ -116,9 +116,13 @@ def root():
 # Chat Endpoint
 # =====================================================
 
-@app.post("/chat", response_model=ChatResponse)
+@app.post("/chat")
 def chat(request: ChatRequest):
 
+    print("=" * 50)
+    print("REQUEST RECEIVED:", request.message)
+    print("=" * 50)
+    
     messages = [
         {
             "role": "user",
@@ -143,23 +147,24 @@ def chat(request: ChatRequest):
 
         outputs = model.generate(
 
-            **inputs,
+        **inputs,
 
-            max_new_tokens=512,
+        max_new_tokens=256,
 
-            temperature=0.7,
+        do_sample=True,
 
-            top_p=0.9,
+        temperature=0.7,
 
-            do_sample=True,
+        top_p=0.9,
 
-            repetition_penalty=1.1,
+        repetition_penalty=1.1,
 
-            pad_token_id=tokenizer.eos_token_id,
+        pad_token_id=tokenizer.eos_token_id,
 
-            eos_token_id=tokenizer.eos_token_id,
+        eos_token_id=tokenizer.eos_token_id,
 
-        )
+    )
+        
 
     generated_tokens = outputs[0][inputs["input_ids"].shape[-1]:]
 

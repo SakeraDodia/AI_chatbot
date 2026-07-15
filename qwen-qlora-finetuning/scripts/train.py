@@ -1,4 +1,7 @@
 import os
+
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
 import torch
 
 # =====================================================
@@ -9,7 +12,7 @@ torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
 
 # =====================================================
-# HuggingFace
+# HuggingFace   
 # =====================================================
 
 from datasets import load_dataset

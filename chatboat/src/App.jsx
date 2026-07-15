@@ -13,9 +13,10 @@ function App() {
 
     const [messages, setMessages] = useState([
         {
+            id: crypto.randomUUID(),
             sender: "bot",
-            message: "Hello 👋 How can I help you today?"
-        }
+            message: "Hello 👋 How can I help you today?",
+        },
     ]);
 
     const [loading, setLoading] = useState(false);
@@ -27,9 +28,10 @@ function App() {
         setMessages(prev => [
             ...prev,
             {
+                id: crypto.randomUUID(),
                 sender: "user",
                 message: text,
-            }
+            },
         ]);
 
         setLoading(true);
@@ -41,9 +43,10 @@ function App() {
             setMessages(prev => [
                 ...prev,
                 {
+                    id: crypto.randomUUID(),
                     sender: "bot",
                     message: response,
-                }
+                },
             ]);
 
         } catch (error) {
@@ -53,9 +56,10 @@ function App() {
             setMessages(prev => [
                 ...prev,
                 {
+                    id: crypto.randomUUID(),
                     sender: "bot",
-                    message: "❌ Unable to contact the AI server.",
-                }
+                    message: "Unable to contact the AI server.",
+                },
             ]);
 
         } finally {
